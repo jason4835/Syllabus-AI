@@ -7,7 +7,9 @@
  * it; nothing here starts a checkout.
  */
 
+import { mkdtempSync } from "node:fs";
 import { rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -15,10 +17,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { premiumExpiresAt } from "@/lib/terms";
 import type { ParsedSyllabus } from "@/lib/types";
 
-const DATA_DIR = path.join(
-  "/private/tmp/claude-501/-Users-jasonpaz-Documents-Syllabus-AI/1f6e25fc-6f28-4d22-903a-506ae0872d0f/scratchpad/w4b",
-  "terms-route",
-);
+const DATA_DIR = mkdtempSync(path.join(tmpdir(), "syllabus-"));
 
 const stub = vi.hoisted(() => ({
   session: { userId: "terms-student", isDemo: false, created: false },

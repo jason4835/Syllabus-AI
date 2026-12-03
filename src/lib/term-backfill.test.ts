@@ -7,7 +7,9 @@
  * under test is imported dynamically after that variable is set.
  */
 
+import { mkdtempSync } from "node:fs";
 import { rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -15,10 +17,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { canAddCourse } from "@/lib/terms";
 import type { AcademicTerm, Course, ParsedSyllabus } from "@/lib/types";
 
-const DATA_DIR = path.join(
-  "/private/tmp/claude-501/-Users-jasonpaz-Documents-Syllabus-AI/1f6e25fc-6f28-4d22-903a-506ae0872d0f/scratchpad/w4",
-  "term-backfill",
-);
+const DATA_DIR = mkdtempSync(path.join(tmpdir(), "syllabus-"));
 
 type Store = typeof import("@/lib/store")["store"];
 let store: Store;

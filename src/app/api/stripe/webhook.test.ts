@@ -8,17 +8,16 @@
  * before the store is imported, as in `src/lib/store/local.terms.test.ts`.
  */
 
+import { mkdtempSync } from "node:fs";
 import { rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { premiumExpiresAt } from "@/lib/terms";
 
-const DATA_DIR = path.join(
-  "/private/tmp/claude-501/-Users-jasonpaz-Documents-Syllabus-AI/1f6e25fc-6f28-4d22-903a-506ae0872d0f/scratchpad/w4b",
-  "webhook-route",
-);
+const DATA_DIR = mkdtempSync(path.join(tmpdir(), "syllabus-"));
 
 const stub = vi.hoisted(() => ({
   session: { userId: "webhook-user", isDemo: false, created: false },
