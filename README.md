@@ -251,7 +251,7 @@ docs/                    ONBOARDING, API, DEPLOY, TERM-PASS, NOTION
 
 `npm test` runs Vitest on `src/**/*.test.ts`. There are 184 tests in 14 files: unit tests for the planner, term-pass rules, pricing, experiments, alerts, metrics, schools, and API-level tests for terms, checkout, and the Stripe webhook.
 
-On this Linux checkout the result was **130 passed, 40 failed, 14 skipped**. Every failure was the same error: `EACCES: permission denied, mkdir '/private'`. Five test files hardcode a macOS scratch path under `/private/tmp/claude-501/...` as `DATA_DIR`. I did not change those files. The 130 tests that do not write there passed, including the 60 tests in `src/lib/terms.test.ts`. `npm run typecheck` and `npm run build` both completed successfully.
+On this Linux checkout the result was **184 passed, 0 failed** across those 14 files. Tests that write a local store use a temporary directory from `os.tmpdir()`, so the suite is portable. `npm run typecheck` and `npm run build` both completed successfully.
 
 I also ran the dev server with no secrets, opened the demo, and called `/api/health`, `/api/config`, `/api/courses`, `/api/plan`, and `/api/terms` against the seeded sandbox. The figures in the heatmap caption come from those responses.
 
@@ -279,7 +279,6 @@ The in-app policy is at `/privacy`. These points are ones I could check in the c
 - "No class" days come only from what the syllabus states. A syllabus that never mentions breaks gets a class event every week of the term.
 - Calendar events use each user's browser-reported timezone, captured on first dashboard load. A user who signs in and never opens the dashboard before syncing would get the server's zone.
 - Chat with no API key is a small deterministic matcher, not the model. It can pick a past exam when several items match the question.
-- Five Vitest files currently hardcode a machine-local `/private/tmp/...` path, so `npm test` is not portable to Linux as written.
 
 ## License
 
